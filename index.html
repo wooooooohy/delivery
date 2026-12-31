@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>배달 대소동</title>
-<meta name="claude:search" content="한국어 3D 배달 게임. 창고를 뛰어다니며 택배를 쌓아 올리고, 스쿠터에 높이 싣고 달리며 장애물을 피해 집 앞까지 배달한다. 동네, 도심, 산길, 빗길, 특급 다섯 코스와 날마다 조건이 바뀌는 오늘의 배달, 스쿠터 차고가 있다. 유리, 아이스크림, 수박처럼 다루기 까다로운 짐도 싣는다. 화면을 누른 채 좌우로 밀어 조종하는 모바일 아케이드 레이싱, 짐 쌓기 균형 게임.">
+<meta name="claude:search" content="한국어 3D 배달 게임. 창고를 뛰어다니며 택배를 쌓아 올리고, 스쿠터에 높이 싣고 달리며 장애물을 피해 집 앞까지 배달한다. 동네, 도심, 산길, 빗길, 특급 다섯 코스와 날마다 조건이 바뀌는 오늘의 배달, 스쿠터 차고, 출발 전에 고르는 아이템이 있다. 유리, 아이스크림, 수박처럼 다루기 까다로운 짐도 싣는다. 화면을 누른 채 좌우로 밀어 조종하는 모바일 아케이드 레이싱, 짐 쌓기 균형 게임.">
 <meta name="theme-color" content="#2f9ee8">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Noto+Sans+KR:wght@500;700;900&display=swap">
@@ -76,6 +76,31 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 #gPick .lock svg{width:13px}
 #gName{font:400 28px/1.2 var(--fat)}
 #gPerk{color:var(--soft);margin-bottom:14px}
+
+/* 출발 준비 */
+#prep{display:flex;flex-direction:column}
+#kBox{margin-top:auto;display:flex;flex-direction:column;max-height:calc(100% - var(--t) - 62px);background:#fff;border-radius:28px 28px 0 0;padding:16px 18px calc(var(--b) + 8px);box-shadow:0 -8px 30px #17323b30}
+#kBox>*{width:100%;max-width:460px;margin-inline:auto;flex:none}
+#kBox h2{font:400 26px/1.2 var(--fat)}
+#kLoad{font-size:15px;color:var(--soft);line-height:1.4}
+#kDesc{font-size:15px;line-height:1.4;font-weight:700;margin:2px auto 10px}#kDesc.warn{color:#c2350c}
+#kBox #kGrid{flex:0 1 auto;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;touch-action:pan-y}
+#kGrid button{padding:8px 9px;border-radius:16px;background:#f1f5f5;border:3px solid #f1f5f5;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:8px;align-content:start;text-align:left;line-height:1.3}
+#kGrid svg{width:36px;height:36px;grid-row:1/3;align-self:center}
+#kGrid b{font-size:15px;white-space:nowrap}#kGrid span{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+#kGrid p{grid-column:1/-1;font-size:14px;line-height:1.35;margin-top:4px}
+#kGrid [aria-pressed=true]{background:#e2f4f5;border-color:var(--teal)}
+#kGrid .no>*{opacity:.5}
+#kGrid em{font:700 13px/1 "Noto Sans KR",sans-serif;padding:2px 5px;margin-left:5px;border-radius:7px;background:var(--main);color:#fff}
+.btn.ad{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;font-size:18px;background:var(--sun);color:#4a2f00;box-shadow:0 5px 0 #d99b00;margin-bottom:14px;padding:6px 12px}
+#bBackAd{min-height:62px}#bBackAd small{display:block}
+.btn.ad:active{box-shadow:0 1px 0 #d99b00}.btn.ad svg{width:26px;flex:none}.btn.ad small{font:700 14px/1.2 "Noto Sans KR",sans-serif}
+#ad{background:#0e2229;color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:24px;pointer-events:auto}
+#ad h2{font:400 32px/1.2 var(--fat)}#ad .btn{width:min(300px,80vw);margin-top:14px}#ad .btn:disabled{background:#3a525b;box-shadow:0 6px 0 #263c44;font-size:18px;cursor:default}
+#adNo{position:absolute;right:14px;top:var(--t);min-width:64px;height:48px;color:#fff;font-weight:700}
+#revive .slip{padding-top:22px;text-align:center}#revive h2{font:400 32px/1.2 var(--fat)}#revive p{margin:6px 0}#vLeft{color:var(--soft);font-size:15px}#revive .btn.ad{margin-top:14px}
+.two.one{grid-template-columns:1fr}
+#kit{display:inline-flex;gap:4px;margin:7px 0 0 10px;vertical-align:top}#kit i{width:28px;height:28px;border-radius:9px;background:#fff;padding:3px}#kit svg{display:block;width:100%}#kit .off{opacity:.35}
 
 /* 주행 HUD */
 .hud{padding:calc(var(--t) + 2px) 12px 0}
@@ -155,8 +180,9 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 #flap.on::before,#flap.on::after{transform:none}
 #load{position:absolute;inset:0;background:#2f9ee8;color:#fff;display:grid;place-content:center;text-align:center;gap:14px;padding:24px;font-family:var(--fat);font-size:26px}
 #load small{font:500 16px/1.6 "Noto Sans KR",sans-serif}
-@media(max-height:640px){#logo i{height:50px;font-size:40px}#dock{padding-top:12px}#sInfo p{display:none}#rStars svg{width:44px;height:44px}#rTitle{font-size:30px}}
-@media(min-width:760px){#dock,#gBox{position:absolute;right:28px;bottom:28px;width:440px;margin:0;border-radius:28px;padding:22px}#logo{align-items:flex-start;margin:26px 0 0 5vw}#logo i{width:104px;height:92px;font-size:76px}#logo .r2 i{width:96px}.hud .row{justify-content:space-between}#way{max-width:640px}#clock{margin:0}#sInfo p{display:block!important}}
+@media(max-width:350px){#kGrid button{grid-template-columns:28px minmax(0,1fr);column-gap:6px;padding:8px 6px}#kGrid svg{width:28px;height:28px}#kGrid b{font-size:14px}#kGrid em{margin-left:3px;padding:2px 3px}}
+@media(max-height:640px){#kBox h2{display:none}#logo i{height:50px;font-size:40px}#dock{padding-top:12px}#sInfo p{display:none}#rStars svg{width:44px;height:44px}#rTitle{font-size:30px}}
+@media(min-width:760px){#dock,#gBox,#kBox{position:absolute;right:28px;bottom:28px;width:440px;margin:0;border-radius:28px;padding:22px}#logo{align-items:flex-start;margin:26px 0 0 5vw}#logo i{width:104px;height:92px;font-size:76px}#logo .r2 i{width:96px}.hud .row{justify-content:space-between}#way{max-width:640px}#clock{margin:0}#sInfo p{display:block!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}#fx b{animation-duration:.9s!important}}
 </style>
 </head>
@@ -183,6 +209,11 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
   <div id="gBox"><div id="gPick" role="radiogroup" aria-label="스쿠터"></div><h2 id="gName"></h2><p id="gPerk"></p><button class="btn" id="bBuy"></button></div>
  </section>
 
+ <section id="prep" class="screen hide">
+  <div class="bar"><button class="round" id="kBack" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="#17323b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="sp"></span><span class="wallet"><span class="coin">원</span><span id="kMoney">0</span></span></div>
+  <div id="kBox"><h2>출발 준비</h2><p id="kLoad"></p><p id="kDesc" aria-live="polite"></p><div id="kGrid"></div><button class="btn ad" id="bAdItem"></button><button class="btn" id="bGo">출발하기</button></div>
+ </section>
+
  <section id="pick" class="screen hud hide">
   <div class="row"><span class="chip" id="pCount"></span><span id="clock">20</span><button class="round pz" aria-label="일시정지"><svg viewBox="0 0 24 24" fill="#17323b"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
   <span id="stab"></span>
@@ -192,7 +223,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 
  <section id="drive" class="screen hud hide">
   <div class="row"><span class="chip" id="dCount"></span><div id="way"><div id="wayT"><div id="wayF"></div><svg class="goal" viewBox="0 0 24 24"><path fill="#fff" d="M12 2 1 11h3v11h16V11h3z"/><path fill="#f04a1d" d="M9.500 14h5v8h-5z"/></svg><span id="rvs"></span><span class="m" id="me"></span></div></div><button class="round pz" aria-label="일시정지"><svg viewBox="0 0 24 24" fill="#17323b"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
-  <span id="won"><span class="coin">원</span><span id="wonT">0</span></span><span id="ice" class="hide" role="img" aria-label="아이스크림이 남은 정도"><svg viewBox="0 0 18 20"><path d="M4 9h10l-5 11z" fill="#e8b06a"/><circle cx="9" cy="6" r="6" fill="#ffb3cf"/></svg><i><span id="iceF"></span></i></span><span id="rank"></span>
+  <span id="won"><span class="coin">원</span><span id="wonT">0</span></span><span id="ice" class="hide" role="img" aria-label="아이스크림이 남은 정도"><svg viewBox="0 0 18 20"><path d="M4 9h10l-5 11z" fill="#e8b06a"/><circle cx="9" cy="6" r="6" fill="#ffb3cf"/></svg><i><span id="iceF"></span></i></span><span id="kit"></span><span id="rank"></span>
   <div id="gauge"><svg viewBox="0 0 172 78" aria-hidden="true"><g fill="none" stroke-width="15"><path stroke="#17323b" stroke-width="23" stroke-linecap="round" d="M17 66A72 72 0 0 1 155 66"/><path stroke="#f04a1d" stroke-linecap="round" d="M17 66A72 72 0 0 1 155 66"/><path stroke="#ffc928" d="M35 35A72 72 0 0 1 137 35"/><path stroke="#46c96b" d="M62 18A72 72 0 0 1 110 18"/></g><g id="needle"><path d="M82 84 86 10l4 74z" fill="#fff" stroke="#17323b" stroke-width="3" stroke-linejoin="round"/></g></svg><span id="gaugeT"></span></div>
  </section>
 
@@ -200,17 +231,21 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 
  <section id="pause" class="screen veil hide"><div class="slip"><h2>잠깐 쉬는 중</h2><button class="btn" id="bResume">이어서 하기</button><div class="two"><button class="btn sub" id="bAgain">다시 하기</button><button class="btn sub" id="bQuit">첫 화면</button></div></div></section>
 
+ <section id="revive" class="screen veil hide"><div class="slip"><h2>빈손이 됐어요</h2><p id="vText"></p><p id="vLeft"></p><button class="btn ad" id="vAd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.500" y="4" width="21" height="16" rx="4" fill="#17323b"/><path d="M10 8.500v7l6-3.500z" fill="#ffc928"/></svg><span>광고 보고 이어 달리기</span></button><button class="btn sub" id="vNo">그만하기</button></div></section>
+
  <section id="result" class="screen veil hide"><div class="slip"><header><span id="rNo"></span><div class="bars"></div></header><div id="stamp"></div>
   <h2 id="rTitle"></h2><p id="rDesc"></p><div id="rStars"></div><div id="rRows"></div><div id="rSum"><span id="rSumL">받은 배달비</span><b id="rTotal">0</b></div>
-  <button class="btn" id="bNext"></button><div class="two"><button class="btn sub" id="bRetry">다시 도전</button><button class="btn sub" id="bHome">첫 화면</button></div></div></section>
+  <button class="btn ad hide" id="bBackAd"></button><button class="btn" id="bNext"></button><div class="two" id="two"><button class="btn sub" id="bRetry">다시 도전</button><button class="btn sub" id="bHome">첫 화면</button></div></div></section>
+
+ <section id="ad" class="screen hide" role="dialog" aria-label="시험용 광고"><button id="adNo">닫기</button><h2>광고 자리</h2><p>시험용 화면이에요.<br>실제 광고가 여기에 나와요.</p><button class="btn" id="adOk"></button></section>
 
  <div id="flap"></div>
  <div id="load"><span id="loadT">택배 상자 옮기는 중</span></div>
 </div>
 <script>
 'use strict';
-/* ===== 배달 대소동 1.1 =====
-   1) 도구  2) 코스 정보  3) 모형  4) 길과 풍경  5) 짐탑  6) 소리  7) 싣기  8) 주행  9) 도착  10) 화면 */
+/* ===== 배달 대소동 1.2 =====
+   1) 도구  2) 코스 정보  3) 모형  4) 길과 풍경  5) 짐탑  6) 소리  7) 싣기  8) 아이템과 광고, 주행  9) 도착  10) 화면 */
 const $=id=>document.getElementById(id),TAU=Math.PI*2,PI=Math.PI;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)},damp=(a,b,k,dt)=>lerp(a,b,1-Math.exp(-k*dt));
 const won=n=>Math.round(n).toLocaleString('ko-KR');
@@ -295,6 +330,7 @@ function parcelGeo(k){const t=TYPES[k[0]],P=new Part(),{w,h,d}=t;
  if(k==='W'){P.add(sp(.3,22,14),(x,y,z)=>Math.sin(Math.atan2(z,x)*9)>.15?'#2f9e44':'#14692b',0,-.01,0,{sy:.95});P.add(cy(.02,.03,.09,6),'#8a6a35',0,.29,0,{rz:.3})}
  if(k==='G'){P.add(rb(w,h,d,.05),'#ff6f9c');P.add(bx(w+.012,h+.012,.12),'#ffe45c');P.add(bx(.12,h+.012,d+.012),'#ffe45c');for(const s of [-1,1])P.add(sp(.1,10,8),'#ffe45c',s*.1,h/2+.05,0,{sx:1.3,sy:.7,rz:s*.4})}
  if(k[0]==='V'){P.add(rb(w,h,d,.04),'#a9e6f5');for(const y of [-1,1])P.add(rb(w+.03,.07,d+.03,.02),'#ffffff',0,y*(h/2-.03),0);for(const s of [-1,1]){P.add(co(.13,.17,14),'#ffffff',0,.06,s*(d/2+.004),{rx:PI,sz:.12}).add(bx(.03,.14,.02),'#ffffff',0,-.07,s*(d/2+.006)).add(bx(.15,.03,.02),'#ffffff',0,-.145,s*(d/2+.006))}P.add(bx(.12,.12,.02),'#f04a1d',.2,.12,d/2+.006,{rz:.78});
+  if(k==='Vb')for(const s of [-1,1])for(let x=-2;x<3;x++)for(let y=-1;y<3;y++)P.add(sp(.05,8,6),'#e6fbff',x*.115,-.09+y*.115-.03,s*(d/2+.01),{sz:.6});
   if(k==='Vc')for(const s of [-1,1])for(const [x,y,l,r] of [[-.16,.1,.2,.7],[-.06,.02,.17,-.5],[.04,-.06,.2,.9],[-.2,-.05,.16,-.9],[.14,.02,.15,-.3]])P.add(bx(.028,l,.02),'#17323b',x,y,s*(d/2+.012),{rz:r})}
  if(k==='I'){P.add(cy(.29,.24,.27,18),'#ffffff',0,-.165,0).add(cy(.296,.28,.09,18),'#2d7ff0',0,-.13,0).add(cy(.31,.31,.05,18),'#e8f4fa',0,-.02,0);[[.25,.05,'#ffb3cf'],[.2,.15,'#fff3df'],[.14,.235,'#ffb3cf']].forEach(([r,y,c])=>P.add(sp(r,14,10),c,0,y,0,{sy:.45}));P.add(co(.07,.1,10),'#fff3df',0,.29,0)}
  return P.geo()}
@@ -629,14 +665,74 @@ function upPick(dt,t){k0=dt;let mx=(IN.k.r||0)-(IN.k.l||0),mz=(IN.k.d||0)-(IN.k.
  camPick()}
 function depart(){load=[...PK.ks];const f=shaky(load);const g=grade(f)[2];pop(g==='g'?'튼튼하게 실었어요!':g==='y'?'조금 불안하게 실었어요':'위태위태하게 실었어요!','mid '+g,[.5,.36]);const left=PK.t;setTimeout(()=>wipe(()=>enterDrive(left)),800)}
 
+/* ---------- 아이템: 출발 전에 배달비로 사서 한 판 쓰는 물건 ---------- */
+const ITEMS={ // price 값, k 이 짐이 있을 때만 쓸모 있음
+ rope:{n:'짐끈',d:'짐이 덜 흔들려요',price:1500},
+ bump:{n:'스펀지 범퍼',d:'첫 충돌을 막아 줘요',price:1200},
+ turbo:{n:'터보 연료',d:'부스트가 길어져요. 대신 더 흔들려요',price:800},
+ wrap:{n:'뽁뽁이',d:'부딪혀도 유리에 금이 안 가요',price:1000,k:'V'},
+ ice:{n:'얼음팩',d:'아이스크림이 덜 녹아요',price:1000,k:'I'},
+ mat:{n:'미끄럼 깔판',d:'수박이 안 굴러가요',price:800,k:'W'}
+},KMAX=2;
+const ICON={
+ rope:'<rect x="5" y="9" width="30" height="24" rx="4" fill="#d9a063"/><path d="M11 9h5v24h-5zM24 9h5v24h-5z" fill="#ff7a1f"/><path d="M5 18h30v5H5z" fill="#ff7a1f"/><rect x="16" y="16" width="8" height="9" rx="2" fill="#17323b"/>',
+ bump:'<rect x="4" y="11" width="32" height="19" rx="7" fill="#ffd23f"/><rect x="4" y="22" width="32" height="8" rx="4" fill="#e9a800"/><circle cx="12" cy="17" r="2.500" fill="#e9a800"/><circle cx="21" cy="19" r="2" fill="#e9a800"/><circle cx="29" cy="16" r="2.500" fill="#e9a800"/>',
+ turbo:'<path d="M9 12h16l6 6v15a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" fill="#f04a1d"/><path d="M11 5h11v7h-4V9h-3v3h-4z" fill="#b5300b"/><path d="M20 15l-8 11h6l-2 8 9-12h-6z" fill="#ffd23f"/>',
+ wrap:'<rect x="5" y="5" width="30" height="30" rx="6" fill="#8fd9ee"/><g fill="#fff">'+[12,20,28].map(y=>[12,20,28].map(x=>`<circle cx="${x}" cy="${y}" r="3.200"/>`).join('')).join('')+'</g>',
+ ice:'<rect x="5" y="8" width="30" height="25" rx="7" fill="#2d7ff0"/><path d="M20 12v17M12.600 16.200l14.800 8.600M27.400 16.200l-14.800 8.600" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+ mat:'<circle cx="20" cy="16" r="11" fill="#2f9e44"/><path d="M15 6.500q-3 9.500 0 19M20 5v22M25 6.500q3 9.500 0 19" stroke="#14692b" stroke-width="2.500" fill="none"/><rect x="4" y="26" width="32" height="8" rx="4" fill="#17323b"/>'};
+const icon=k=>`<svg viewBox="0 0 40 40" aria-hidden="true">${ICON[k]}</svg>`,PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.500" y="4" width="21" height="16" rx="4" fill="#17323b"/><path d="M10 8.500v7l6-3.500z" fill="#ffc928"/></svg>';
+const KIT={on:new Set(),paid:false};
+const stock=k=>SAVE.inv?.[k]||0,curLoad=()=>STAGES[SAVE.stage].load;
+// 아이스크림과 유리는 길에서도 나온다. 수박은 처음 싣는 짐에만 있다
+const usable=k=>{const t=ITEMS[k].k,l=curLoad();return !t||l.includes(t)||(t!=='W'&&/[VI]/.test(l))},wanted=k=>ITEMS[k].k&&curLoad().includes(ITEMS[k].k);
+const kitCost=()=>[...KIT.on].reduce((a,k)=>a+(stock(k)?0:ITEMS[k].price),0);
+const freeItem=()=>Object.keys(ITEMS).find(k=>wanted(k)&&!KIT.on.has(k)&&!stock(k))||(stock('rope')||KIT.on.has('rope')?'bump':'rope');
+function openPrep(){state='prep';KIT.paid=false;KIT.on.clear();show('prep');prepUI()}
+function goPrep(){goHome();openPrep()}
+// 안내 줄: 평소에는 쓰는 법, 못 고를 때는 그 이유
+function say(t){$('kDesc').textContent=t||`배달비로 사서 한 판 써요. ${KMAX}개까지 골라요.`;$('kDesc').classList.toggle('warn',!!t)}
+function prepUI(){const l=curLoad(),cnt={};for(const c of l)cnt[c]=(cnt[c]||0)+1;$('kLoad').textContent='짐: '+Object.entries(cnt).map(([c,n])=>TYPES[c].n+' '+n).join(', ');$('kMoney').textContent=won(SAVE.money);
+ $('kGrid').innerHTML=Object.keys(ITEMS).map(k=>{const u=usable(k),n=stock(k),t=ITEMS[k];return `<button data-k="${k}" aria-pressed="${KIT.on.has(k)}" class="${u?'':'no'}">${icon(k)}<b>${t.n}</b><span>${!u?'필요 없음':n?n+'개 있음':won(t.price)+'원'}${wanted(k)?'<em>추천</em>':''}</span><p>${u?t.d:`${TYPES[t.k].n}${t.k==='V'?'가':'이'} 없는 코스예요`}</p></button>`}).join('');
+ say('');
+ const c=kitCost();$('bGo').textContent=c?`출발하기 (${won(c)}원)`:'출발하기';const f=freeItem(),n=adLeft('item');$('bAdItem').classList.toggle('hide',!n);$('bAdItem').innerHTML=PLAY+`<span>광고 보고 ${ITEMS[f].n} 받기</span><small>오늘 ${n}번</small>`}
+function tapItem(k){if(!usable(k)){SFX.bad();return say('이 코스에서는 쓸모가 없어요.')}if(KIT.on.has(k)){KIT.on.delete(k);SFX.tap();return prepUI()}
+ if(KIT.on.size>=KMAX){SFX.bad();say(`${KMAX}개까지만 고를 수 있어요. 하나를 빼 주세요.`);return}
+ if(!stock(k)&&kitCost()+ITEMS[k].price>SAVE.money){SFX.bad();say(`${won(kitCost()+ITEMS[k].price-SAVE.money)}원이 모자라요.`);return}
+ KIT.on.add(k);SFX.pick(3);prepUI()}
+function payKit(){if(KIT.paid)return;KIT.paid=true;for(const k of KIT.on){if(stock(k))SAVE.inv[k]--;else SAVE.money=Math.max(0,SAVE.money-ITEMS[k].price)}save()}
+function dress(e){ // 짐에 아이템을 입힌다
+ const t=TYPES[e.k];if(KIT.on.has('rope')&&!'WI'.includes(e.k)){const s=mesh(memo('strap'+e.k,()=>{const P=new Part();for(const x of [-1,1])P.add(bx(.07,t.h+.024,t.d+.024),'#ff7a1f',x*t.w*.36);return P.geo()}));e.m.add(s)}
+ if(KIT.on.has('wrap')&&e.k==='V')e.m.geometry=PG.Vb;if(KIT.on.has('mat')&&e.k==='W')e.m.add(mesh(memo('matg',()=>new Part().add(new THREE.TorusGeometry(.2,.065,8,20),'#17323b',0,-.24,0,{rx:PI/2}).geo())))}
+function kitHud(){$('kit').innerHTML=[...KIT.on].map(k=>`<i class="${k==='bump'&&!D.foam?'off':''}">${icon(k)}</i>`).join('')}
+
+/* ---------- 광고 자리: 모두 플레이어가 눌러야만 나온다 ---------- */
+// on을 false로 바꾸면 광고 버튼이 전부 사라진다. limit은 하루에 볼 수 있는 횟수
+const ADS={on:true,limit:{item:3,go:5,back:5}};
+function adLeft(k){if(!ADS.on)return 0;if(SAVE.ad?.day!==dayKey())SAVE.ad={day:dayKey()};return Math.max(0,ADS.limit[k]-(SAVE.ad[k]||0))}
+// ★ 진짜 광고는 이 함수 안만 바꿔서 붙인다. 끝까지 봤으면 done(true), 닫았거나 광고가 없으면 done(false)
+function playAd(spot,done){let n=3;const b=$('adOk'),end=ok=>{clearInterval(t);$('ad').classList.add('hide');done(ok)},paint=()=>{b.disabled=n>0;b.textContent=n>0?n+'초 뒤에 받을 수 있어요':'보상 받기'};paint();const t=setInterval(()=>{n--;paint();if(n<=0)clearInterval(t)},1000);$('ad').classList.remove('hide');b.onclick=()=>n<=0&&end(true);$('adNo').onclick=()=>end(false)}
+let adBusy=false;
+function askAd(k,reward){if(adBusy||!adLeft(k))return;adBusy=true;A.c?.suspend();playAd(k,ok=>{adBusy=false;A.c?.resume();if(!ok)return;SAVE.ad[k]=(SAVE.ad[k]||0)+1;reward();save()})}
+// 1) 출발 준비: 이 코스에 맞는 아이템 하나. 이미 두 개를 골랐으면 다음 판을 위해 보관한다
+function adItem(){const k=freeItem();askAd('item',()=>{(SAVE.inv||={})[k]=stock(k)+1;if(KIT.on.size<KMAX)KIT.on.add(k);SFX.win();prepUI()})}
+// 2) 빈손이 됐을 때: 방금 잃은 짐 3개를 싣고 그 자리에서 이어 달리기
+const canGo=()=>adLeft('go')>0&&!D.adUsed&&D.lostK.length>0;
+function askGo(){state='revive';engine(0,0);show('revive');$('vText').textContent=`광고를 보면 잃은 짐 ${Math.min(3,D.lostK.length)}개를 싣고 여기서 이어 달려요.`;$('vLeft').textContent=`목적지까지 ${Math.max(1,Math.round(T.L-D.s))}m 남았어요`}
+function revive(){D.adUsed=true;const ks=D.lostK.splice(-3).sort((a,b)=>TYPES[b].w-TYPES[a].w);D.lost-=ks.length;const st=BK.stack;st.clear();for(const k of ks)dress(st.add(k));Object.assign(D,{over:0,v:0,cd:1.6,inv:1.8,boost:0,slip:0,shk:0,y:0,vy:0,air:false,dc:0,xv:0,tx:D.x});state='drive';show('drive');driveHud(true);iceHud();kitHud();pop('다시 준비','big',[.5,.36]);SFX.tick()}
+// 3) 결과 화면: 잃은 짐 가운데 제일 비싼 것 하나 되찾기
+const priceOf=k=>k==='I'?Math.round((800+3200*D.ice)/100)*100:TYPES[k].pay,bestLost=()=>[...D.lostK].sort((a,b)=>priceOf(b)-priceOf(a))[0];
+const canBack=()=>!RES.fail&&adLeft('back')>0&&!D.adUsed&&D.lostK.length>0;
+function takeBack(){const k=bestLost(),v=priceOf(k),o=RES.sum;D.adUsed=true;D.lostK.splice(D.lostK.indexOf(k),1);SAVE.money+=v;RES.sum+=v;RES.n++;RES.stars=starsOf(RES.n,RES.full);RES.rows.push(['되찾은 '+TYPES[k].n,v]);const r=SAVE.rec[SAVE.stage];r.stars=Math.max(r.stars,RES.stars);r.best=Math.max(r.best,RES.sum-RES.day);SFX.win();paintResult(o)}
+
 /* ---------- 주행 ---------- */
 let D={},RV=[],camS={};
 const LIMIT=.66; // 짐탑이 버티는 기울기
-function enterDrive(left=0){state='drive';A.mode='drive';show('drive');scD.add(BK.root);if(!W||W.idx!==SAVE.stage)buildWorld(SAVE.stage);resetCourse();FX.deb.forEach(d=>d.m.parent?.remove(d.m));FX.deb=[];FX.l=[];
- const b=BIKES[SAVE.cur],bad=shaky(load);BK.guy.g.visible=true;pose(BK.guy,'ride');BK.stack.clear();BK.stack.onland=(e,j)=>{};load.forEach(k=>BK.stack.add(k));BK.lean.position.y=0;
- D={t:0,cd:1.9,s:0,x:0,xv:0,tx:0,v:0,y:0,vy:0,air:false,boost:0,slip:0,inv:0,coins:0,combo:0,comboT:0,near:0,nearWon:0,hits:0,lost:0,extra:0,left,bad,shield:!!b.shield,b,roll:0,shk:0,fin:0,rank:0,over:0,
-  sway:ST.sway*(b.sway||1)*(1+bad*.55),lim:LIMIT*(1-bad*.36),ice:1,iceT:T.L/ST.v,cv:(ST.coin||1)*100};
- BK.stack.roll=true;BK.stack.onroll=i=>{const e=BK.stack.pull(i);if(e)fling(e,Math.sign(e.ox)||1,0,'데구르르!')};iceHud();
+function enterDrive(left=0){state='drive';A.mode='drive';show('drive');scD.add(BK.root);if(!W||W.idx!==SAVE.stage)buildWorld(SAVE.stage);resetCourse();payKit();FX.deb.forEach(d=>d.m.parent?.remove(d.m));FX.deb=[];FX.l=[];
+ const b=BIKES[SAVE.cur],bad=shaky(load);BK.guy.g.visible=true;pose(BK.guy,'ride');BK.stack.clear();BK.stack.onland=(e,j)=>{};load.forEach(k=>dress(BK.stack.add(k)));if(BK.foam)BK.lean.remove(BK.foam);BK.foam=null;if(KIT.on.has('bump')){BK.foam=mesh(memo('foam',()=>new Part().add(rb(.86,.4,.24,.11),'#ffd23f').add(rb(.88,.13,.26,.05),'#e9a800',0,-.1,0).geo()));BK.foam.position.set(0,.74,-1.46);BK.lean.add(BK.foam)}BK.lean.position.y=0;
+ D={t:0,cd:1.9,s:0,x:0,xv:0,tx:0,v:0,y:0,vy:0,air:false,boost:0,slip:0,inv:0,coins:0,combo:0,comboT:0,near:0,nearWon:0,hits:0,lost:0,extra:0,left,bad,shield:(b.shield?1:0)+(KIT.on.has('bump')?1:0),foam:KIT.on.has('bump'),turbo:KIT.on.has('turbo')?1.6:1,wrap:KIT.on.has('wrap'),lostK:[],adUsed:false,b,roll:0,shk:0,fin:0,rank:0,over:0,
+  sway:ST.sway*(b.sway||1)*(1+bad*.55)*(KIT.on.has('rope')?.64:1),lim:LIMIT*(1-bad*.36)*(KIT.on.has('rope')?1.08:1),iceR:KIT.on.has('ice')?.5:1,ice:1,iceT:T.L/ST.v,cv:(ST.coin||1)*100};
+ BK.stack.roll=!KIT.on.has('mat');kitHud();BK.stack.onroll=i=>{const e=BK.stack.pull(i);if(e)fling(e,Math.sign(e.ox)||1,0,'데구르르!')};iceHud();
  for(const r of RV)scD.remove(r.bk.root);RV=ST.rivals.map(q=>{const c=BIKES[q.c].c,bk=makeBike(c,{guy:{jk:c[1],hel:c[0],pt:'#3a3f55'}});'LMS'.split('').forEach(k=>bk.stack.add(k));bk.root.visible=false;scD.add(bk.root);const tg=nameTag(q.name,c[0]);tg.position.set(0,3.6,.6);bk.root.add(tg);return {q,bk,tg,s:-99,x:0,v:0,on:false,fin:0}});
  camS={init:0};driveHud(true);tip2();$('rvs').innerHTML=RV.map((r,i)=>`<span class="m rv" id="rv${i}" style="background:${BIKES[r.q.c].c[0]}"></span>`).join('');$('rank').textContent='';pop('준비','big',[.5,.36]);SFX.tick();placeBike(0);camDrive(1)}
 function nameTag(t,c){const k=document.createElement('canvas');k.width=256;k.height=80;const x=k.getContext('2d');x.fillStyle=c;x.beginPath();x.roundRect?x.roundRect(8,8,240,64,26):x.rect(8,8,240,64);x.fill();x.fillStyle='#fff';x.font='44px "Bagel Fat One",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,128,43);const m=new THREE.CanvasTexture(k);m.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:m,depthTest:false,fog:false}));s.scale.set(1.8,.56,1);return s}
@@ -647,17 +743,17 @@ function driveHud(force){const n=BK.stack.n;if(force||n!==hc){hc=n;$('dCount').i
  const q=clamp(BK.stack.lean/D.lim,-1,1),a=Math.abs(q);$('needle').setAttribute('transform',`rotate(${q*62} 86 90)`);$('gaugeT').textContent=!n?'':a>.72?'쏟아져요!':a>.42?'휘청!':'';$('danger').style.opacity=a>.6&&n?(a-.6)*1.3:0;$('speed').style.opacity=D.boost>0&&!calm?.9:0}
 function sayWon(t,n,p,cls='y'){D.nearWon+=n;pop(t+' +'+won(n),cls,p)}
 function dropBox(dir,push=0){const e=BK.stack.take(true);if(e)fling(e,dir,push)}
-function fling(e,dir,push=0,say){D.lost++;e.m.quaternion.copy(e.q);const h=hd(D.s),sd=dir||(Math.random()<.5?-1:1),f=V(Math.sin(h),0,-Math.cos(h)),r=V(Math.cos(h),0,Math.sin(h));if(e.k==='V')smash(e);else debris(e.m,e.p,f.multiplyScalar(D.v*.72+push).addScaledVector(r,sd*(3+Math.random()*2)).add(V(0,4+Math.random()*2,0)),V(-6*Math.random(),0,-sd*7),at(T.Y,D.s));SFX.drop();buzz(60);pop(say||(e.k==='V'?'쨍그랑!':TYPES[e.k].n+' 떨어짐!'),'r',e.p);iceHud();if(!BK.stack.n&&!D.over&&!D.fin){D.over=1.6;pop('빈손이 됐어요','mid r',[.5,.36]);SFX.lose()}}
+function fling(e,dir,push=0,say){D.lost++;D.lostK.push(e.k);e.m.quaternion.copy(e.q);const h=hd(D.s),sd=dir||(Math.random()<.5?-1:1),f=V(Math.sin(h),0,-Math.cos(h)),r=V(Math.cos(h),0,Math.sin(h));if(e.k==='V')smash(e);else debris(e.m,e.p,f.multiplyScalar(D.v*.72+push).addScaledVector(r,sd*(3+Math.random()*2)).add(V(0,4+Math.random()*2,0)),V(-6*Math.random(),0,-sd*7),at(T.Y,D.s));SFX.drop();buzz(60);pop(say||(e.k==='V'?'쨍그랑!':TYPES[e.k].n+' 떨어짐!'),'r',e.p);iceHud();if(!BK.stack.n&&!D.over&&!D.fin){D.over=1.6;pop('빈손이 됐어요','mid r',[.5,.36]);SFX.lose()}}
 function smash(e){SFX.glass();puff(22,e.p,{c:['#a9e6f5','#ffffff','#d8f6ff'],s:.17,sp:4,up:4,life:.9})}
 // 부딪히면 유리에 금이 가고, 세게 부딪히거나 두 번째에는 깨진다
-function rattle(hard){for(let i=BK.stack.n-1;i>=0;i--){const e=BK.stack.it[i];if(e.k!=='V')continue;if(hard||e.crack){const x=BK.stack.pull(i);fling(x,1)}else{e.crack=1;e.m.geometry=PG.Vc;SFX.crack();pop('유리에 금이 갔어요','r',e.m.getWorldPosition(V()))}}}
+function rattle(hard){if(D.wrap){if(BK.stack.it.some(e=>e.k==='V')){pop('뽁! 유리를 지켰어요','g',P3(D.s,D.x,2.6));tone(700,0,.05,.2,'square',300)}return}for(let i=BK.stack.n-1;i>=0;i--){const e=BK.stack.it[i];if(e.k!=='V')continue;if(hard||e.crack){const x=BK.stack.pull(i);fling(x,1)}else{e.crack=1;e.m.geometry=PG.Vc;SFX.crack();pop('유리에 금이 갔어요','r',e.m.getWorldPosition(V()))}}}
 const payOf=e=>e.k==='V'&&e.crack?1300:e.k==='I'?Math.round((800+3200*D.ice)/100)*100:TYPES[e.k].pay;
 let ih=-1;function iceHud(){const on=BK.stack.it.some(e=>e.k==='I');$('ice').classList.toggle('hide',!on);if(on){const v=Math.round(D.ice*50);if(v!==ih){ih=v;$('iceF').style.width=v*2+'%'}}}
 function hit(o){const p=P3(o.s,o.x,.6),dir=Math.sign(o.x-D.x)||1;
  if(o.k==='ramp'){if(D.air)return;D.vy=8.6+D.v*.05;D.air=true;D.y=.3;BK.stack.hop(5.4);SFX.jump();pop('점프!','mid y',[.5,.42]);o.done=true;return}
- if(o.k==='boost'){D.boost=1.5*(D.b.boost||1);SFX.whoosh();pop('부스트!','mid y',[.5,.42]);o.done=true;puff(10,p,{c:'#fff36b',s:.18});return}
+ if(o.k==='boost'){D.boost=1.5*(D.b.boost||1)*D.turbo;SFX.whoosh();pop('부스트!','mid y',[.5,.42]);o.done=true;puff(10,p,{c:'#fff36b',s:.18});return}
  o.done=o.hit=true;const st=BK.stack;
- if(D.shield&&(o.solid||o.lose)){D.shield=false;pop('범퍼가 막았어요!','mid g',[.5,.42]);SFX.land();knock(o,dir);D.inv=1;D.shk=.5;return}
+ if(D.shield&&(o.solid||o.lose)){D.shield--;if(D.foam){D.foam=false;BK.lean.remove(BK.foam);BK.foam=null;kitHud();pop('스펀지가 막았어요!','mid g',[.5,.42])}else pop('범퍼가 막았어요!','mid g',[.5,.42]);SFX.land();knock(o,dir);D.inv=1;D.shk=.5;return}
  D.hits++;D.combo=0;st.lv+=(-dir)*o.kick*.62*D.sway*(.8+Math.random()*.5);st.pv-=o.kick*.5;D.v*=o.slow;if(o.bounce)st.hop(o.bounce),D.vy=0;if(o.slip){D.slip=o.slip;D.sd=Math.random()<.5?-1:1}
  pop(o.t+(o.k==='cat'||o.k==='car'||o.k==='truck'?'':'!'),'r',p);D.shk=o.solid?.9:.35;D.inv=o.solid?1.1:.35;
  if(o.k==='cat')SFX.meow();else SFX.hit(!!o.solid);if(o.kick>=1.1&&o.k!=='oil'&&o.k!=='cat')rattle(!!o.solid);buzz(o.solid?80:30);
@@ -670,7 +766,7 @@ function camDrive(dt){const as=innerWidth/innerHeight,port=as<.85,h=hd(D.s+5),st
  if(D.shk>0&&!calm){const m=D.shk*.45;q.x+=(Math.random()-.5)*m;q.y+=(Math.random()-.5)*m}
  cam.position.copy(q);cam.lookAt(l);cam.rotateZ(clamp(-D.xv*.004,-.05,.05));cam.fov=(port?64:52)+camS.z*11}
 function upDrive(dt,t){const st=BK.stack,L=T.L;D.shk=Math.max(0,D.shk-dt*2);
- if(D.cd>0){const o=D.cd;D.cd-=dt;if(o>.5&&D.cd<=.5){pop('출발!','big y',[.5,.36]);SFX.go()}if(D.cd>.5){st.update(dt);placeBike(dt);drawCourse(t,D.s,true);camDrive(dt);engine(3,1);return}}
+ if(D.cd>0){const o=D.cd;D.cd-=dt;if(o>.5&&D.cd<=.5){pop('출발!','big y',[.5,.36]);SFX.go();if(D.turbo>1&&D.s<5){D.boost=2.2;SFX.whoosh()}}if(D.cd>.5){st.update(dt);placeBike(dt);drawCourse(t,D.s,true);camDrive(dt);engine(3,1);return}}
  D.t+=dt;D.inv=Math.max(0,D.inv-dt);D.boost=Math.max(0,D.boost-dt);D.slip=Math.max(0,D.slip-dt);
  const base=ST.v*(D.b.speed||1),goal=D.over?0:base*(D.boost>0?1.42:1);D.v=damp(D.v,goal,D.v<goal?(D.boost>0?3.4:1.5):(D.over?2.4:2.2),dt);const ps=D.s;D.s+=D.v*dt;
  // 좌우: 손가락이 간 만큼 따라온다
@@ -678,7 +774,7 @@ function upDrive(dt,t){const st=BK.stack,L=T.L;D.shk=Math.max(0,D.shk-dt*2);
  const ky=(IN.k.r||0)-(IN.k.l||0);if(ky)D.tx=clamp(D.tx+ky*dt*9.5,-mx,mx);
  const old=D.xv,want=clamp((D.tx-D.x)*7,-11,11),gr=ST.grip*(D.slip>0?.12:1)*(D.air?.5:1);D.xv+=(want-D.xv)*(1-Math.exp(-gr*dt));if(D.slip>0)D.xv+=D.sd*dt*16;D.x+=D.xv*dt;if(Math.abs(D.x)>mx){D.x=Math.sign(D.x)*mx;D.xv*=.2}
  // 짐탑 흔들림: 옆으로 확 움직일수록, 굽은 길을 빨리 돌수록 기운다
- const Ht=st.h,K=at(T.K,D.s),k2=74/(1+Ht*.72),dxv=D.xv-old;st.lv-=dxv*.128*D.sway;st.lv+=(-k2*st.lean-2*.17*Math.sqrt(k2)*st.lv-K*D.v*D.v*.5*D.sway+Math.sin(D.t*2.3)*.25*D.sway)*dt;st.lean+=st.lv*dt;st.dx=dxv;D.ice=clamp((1.3-D.t/D.iceT)/.8,0,1);for(const e of st.it)if(e.k==='I')e.sy=.5+.5*D.ice;iceHud();st.pv+=(-60*st.pit-6*st.pv+(goal-D.v)*.12)*dt;st.pit=clamp(st.pit+st.pv*dt,-.3,.3);
+ const Ht=st.h,K=at(T.K,D.s),k2=74/(1+Ht*.72),dxv=D.xv-old;st.lv-=dxv*.128*D.sway;st.lv+=(-k2*st.lean-2*.17*Math.sqrt(k2)*st.lv-K*D.v*D.v*.5*D.sway+Math.sin(D.t*2.3)*.25*D.sway)*dt;st.lean+=st.lv*dt;st.dx=dxv;D.ice=clamp((1.3-D.t*D.iceR/D.iceT)/.8,0,1);for(const e of st.it)if(e.k==='I')e.sy=.5+.5*D.ice;iceHud();st.pv+=(-60*st.pit-6*st.pv+(goal-D.v)*.12)*dt;st.pit=clamp(st.pit+st.pv*dt,-.3,.3);
  D.dc=Math.max(0,(D.dc||0)-dt);if(st.n&&Math.abs(st.lean)>D.lim){if(!D.dc){const s=Math.sign(st.lean);dropBox(s);D.dc=.5;st.lean*=.72;st.lv*=-.12;D.combo=0}else{st.lean=Math.sign(st.lean)*D.lim;st.lv*=.4}}
  // 점프
  const wasAir=D.air;if(D.air||D.y>0){D.vy-=21*dt;D.y+=D.vy*dt;if(D.y<=0){D.y=0;D.air=false;D.vy=0;if(wasAir){st.hop(3);st.lv*=1.25;SFX.land();buzz(25);D.shk=.3;puff(12,P3(D.s,D.x,.1),{c:'#e9dfcb',s:.24,sp:4,up:1.6})}}}
@@ -691,10 +787,10 @@ function upDrive(dt,t){const st=BK.stack,L=T.L;D.shk=Math.max(0,D.shk-dt*2);
   else if(rel<0&&!o.seen){o.seen=true;if(o.min<.62&&o.min>=0&&!['ramp','boost','oil','gravel','bump'].includes(o.k)){D.combo=Math.min(9,D.comboT>0?D.combo+1:1);D.comboT=6;D.near++;SFX.near(D.combo);sayWon(D.combo>1?'아슬아슬 ×'+D.combo:'아슬아슬',100*D.combo,P3(D.s,D.x,2.6+st.h*.5))}}}
  D.comboT=Math.max(0,D.comboT-dt);
  const mg=D.b.magnet?3.4:1.15;for(const c of CO.coins){if(c.got)continue;const rel=c.s-D.s;if(rel>7||rel<-2)continue;const x=c.px??c.x;if(D.b.magnet&&Math.abs(x-D.x)<mg&&rel<6)c.px=damp(x,D.x,11,dt);if(rel<1.2&&rel>-1.6&&Math.abs((c.px??c.x)-D.x)<1.15&&Math.abs(c.y-.9-D.y)<1.5){c.got=true;D.coins++;D.cn=(D.t-(D.ct||0)<.6?(D.cn||0)+1:0);D.ct=D.t;SFX.coin(D.cn);puff(3,P3(c.s,c.x,c.y),{c:'#ffd84a',s:.14})}}
- for(const o of CO.items){if(o.hit)continue;const rel=o.s-D.s;if(Math.abs(rel)<1.7&&Math.abs(o.x-D.x)<1.35&&D.y<1.6){o.hit=true;D.extra++;st.add(o.type,P3(o.s,o.x,1.2));iceHud();if(CARE[o.type]&&!SAVE['c'+o.type]){SAVE['c'+o.type]=1;pop(CARE[o.type],'mid',[.5,.62])}SFX.pick(st.n);buzz(20);pop(TYPES[o.type].n+' 추가!','g',P3(D.s,D.x,3+Ht*.6));puff(8,P3(o.s,o.x,1),{c:'#fff',s:.16})}}
+ for(const o of CO.items){if(o.hit)continue;const rel=o.s-D.s;if(Math.abs(rel)<1.7&&Math.abs(o.x-D.x)<1.35&&D.y<1.6){o.hit=true;D.extra++;dress(st.add(o.type,P3(o.s,o.x,1.2)));iceHud();if(CARE[o.type]&&!SAVE['c'+o.type]){SAVE['c'+o.type]=1;pop(CARE[o.type],'mid',[.5,.62])}SFX.pick(st.n);buzz(20);pop(TYPES[o.type].n+' 추가!','g',P3(D.s,D.x,3+Ht*.6));puff(8,P3(o.s,o.x,1),{c:'#fff',s:.16})}}
  upRivals(dt);if(D.boost>0&&Math.random()<.6)puff(1,P3(D.s-1.4,D.x,.4),{c:['#ffd23f','#ff8a1f'],s:.17,sp:1,up:1,g:1,life:.35});if(TH.rain&&Math.random()<.5)puff(1,P3(D.s-1,D.x,.1),{c:'#c5dbe6',s:.13,up:2.5});
  placeBike(dt);drawCourse(t,D.s,true);camDrive(dt);driveHud();engine(D.v,1);
- if(D.over){D.over-=dt;if(D.over<=0){D.over=0;engine(0,0);finish(true)}}else if(D.s>=L){D.rank=RV.length?1+RV.filter(r=>r.fin).length:0;beginArrive()}}
+ if(D.over){D.over-=dt;if(D.over<=0){D.over=0;engine(0,0);if(canGo())askGo();else finish(true)}}else if(D.s>=L){D.rank=RV.length?1+RV.filter(r=>r.fin).length:0;beginArrive()}}
 function upRivals(dt){RV.forEach((r,i)=>{if(!r.on){if(D.s>T.L*r.q.at){r.on=true;r.s=D.s+16;r.x=CO.safeX(r.s);r.v=D.v;r.bk.root.visible=true;pop(r.q.name+' 등장! 앞질러요','mid',[.5,.3])}return}
   const gap=r.s-D.s,wantGap=Math.sin(D.t*.5+r.q.ph)*13-1.5,base=ST.v,end=D.s>T.L*.8;const v=base*(end?1.03:1+clamp((wantGap-gap)*.02,-.26,.24));r.v=damp(r.v,v,1.6,dt);r.s+=r.v*dt;const tx=CO.safeX(r.s+7)+Math.sin(D.t*.9+r.q.ph)*.7,ox=r.x;r.x=damp(r.x,tx,3,dt);const xv=(r.x-ox)/dt;
   if(Math.abs(gap)<2.1&&Math.abs(r.x-D.x)<1.15&&!r.cd&&D.y<.8){const s=Math.sign(D.x-r.x)||1;D.xv+=s*5;D.tx=clamp(D.x+s*1.5,-ST.W+.7,ST.W-.7);IN.base=null;BK.stack.lv+=s*.7*D.sway;r.x-=s*.8;r.cd=1.2;D.shk=.4;SFX.land();pop('툭!','r',P3(D.s,D.x,2.4))}r.cd=Math.max(0,(r.cd||0)-dt);
@@ -719,20 +815,24 @@ function upRivals2(dt){for(const r of RV)if(r.on){r.s+=r.v*dt;P3(r.s,r.x*.98,0,r
 
 /* ---------- 결과 ---------- */
 let RES=null;
-function finish(fail){state='result';engine(0,0);const dy=SAVE.stage===5,got=fail?[]:AR.given.map(g=>g.e),pay=got.reduce((a,e)=>a+payOf(e),0),full=STAGES[SAVE.stage].load.length;
- const stars=fail||!got.length?0:got.length>=full?3:got.length>=Math.ceil(full*.6)?2:1,rk=D.rank===1&&RV.length?3000:D.rank===2&&RV.length>1?1500:0,tm=!fail&&D.left>0?Math.round(D.left)*100:0,firm=!fail&&D.bad<.16&&load.length>2?2000:0,day=!fail&&dy&&SAVE.day!==STAGES[5].daily?5000:0,road=D.coins*D.cv+D.nearWon,sum=Math.round((pay+rk+tm+firm+day+(fail?road*.5:road))/10)*10;
- const rows=[['배달한 짐 '+got.length+'개',pay]];if(road)rows.push([fail?'길에서 번 돈의 절반':'길에서 번 돈',fail?road*.5:road]);if(tm+firm)rows.push([firm?'튼튼하게 실은 보너스':'빨리 실은 보너스',tm+firm]);if(day){rows.push(['오늘 첫 배달 보너스',day]);SAVE.day=STAGES[5].daily}if(rk)rows.push([D.rank+'위로 도착',rk]);
- const old=SAVE.rec[SAVE.stage]||{stars:0,best:0},rec=sum-day>old.best&&!fail;const nb=sum-day;SAVE.rec[SAVE.stage]={stars:Math.max(old.stars,stars),best:Math.max(old.best,fail?0:nb),k:dy?STAGES[5].daily:0};SAVE.money+=sum;save();RES={fail,stars,sum};
- show('result');$('rNo').textContent='운송장 '+(dy?'오늘':SAVE.stage+1)+'-'+String(1000+((D.t*37)|0)%9000);$('stamp').innerHTML=fail?'배달<br>실패':rec&&old.best?'신기록':'배달<br>완료';
+const starsOf=(n,full)=>!n?0:n>=full?3:n>=Math.ceil(full*.6)?2:1;
+function finish(fail){engine(0,0);const dy=SAVE.stage===5,got=fail?[]:AR.given.map(g=>g.e),pay=got.reduce((a,e)=>a+payOf(e),0),full=STAGES[SAVE.stage].load.length,stars=starsOf(got.length,full);
+ const rk=fail?0:D.rank===1&&RV.length?3000:D.rank===2&&RV.length>1?1500:0,tm=!fail&&D.left>0?Math.round(D.left)*100:0,firm=!fail&&D.bad<.16&&load.length>2?2000:0,day=!fail&&dy&&SAVE.day!==STAGES[5].daily?5000:0,road=(D.coins*D.cv+D.nearWon)*(fail?.5:1),sum=Math.round((pay+rk+tm+firm+day+road)/10)*10;
+ const rows=[['배달한 짐 '+got.length+'개',pay]];if(road)rows.push([fail?'길에서 번 돈의 절반':'길에서 번 돈',road]);if(tm+firm)rows.push([firm?'튼튼하게 실은 보너스':'빨리 실은 보너스',tm+firm]);if(day){rows.push(['오늘 첫 배달 보너스',day]);SAVE.day=STAGES[5].daily}if(rk)rows.push([D.rank+'위로 도착',rk]);
+ const old=SAVE.rec[SAVE.stage]||{stars:0,best:0};SAVE.rec[SAVE.stage]={stars:Math.max(old.stars,stars),best:Math.max(old.best,fail?0:sum-day),k:dy?STAGES[5].daily:0};SAVE.money+=sum;save();
+ RES={fail,stars,sum,rows,full,day,n:got.length,rec:!fail&&old.best&&sum-day>old.best};state='result';show('result');$('rNo').textContent='운송장 '+(dy?'오늘':SAVE.stage+1)+'-'+String(1000+((D.t*37)|0)%9000);$('stamp').innerHTML=fail?'배달<br>실패':RES.rec?'신기록':'배달<br>완료';
+ const nx=SAVE.stage<4&&!fail;$('bNext').textContent=fail?'같은 짐으로 다시':nx?'다음 코스':'한 판 더';$('bRetry').textContent=fail?'짐부터 다시':'다시 도전';$('bRetry').classList.toggle('hide',!fail&&!nx);$('two').classList.toggle('one',!fail&&!nx);paintResult(0)}
+function paintResult(from){const {fail,stars,sum,rows,full,n}=RES;
  $('rTitle').textContent=fail?'다 쏟았어요':stars===3?'완벽한 배달!':stars===2?'잘 도착했어요':'겨우 도착했어요';
- $('rDesc').textContent=fail?'살살 움직이면 덜 흔들려요.':stars===3?(D.extra?'길에서 주운 짐까지 챙겼어요.':'하나도 안 잃어버렸어요.'):`${full}개를 배달하면 별 세 개예요.`;
+ $('rDesc').textContent=fail?'살살 움직이면 덜 흔들려요.':stars===3?(D.lost?'잃은 만큼 다시 채웠어요.':'하나도 안 잃어버렸어요.'):`${full}개를 배달하면 별 세 개예요.`;
  $('rStars').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<stars?'on':''}" style="animation-delay:${.35+i*.28}s">${STAR}</svg>`).join('');for(let i=0;i<stars;i++)setTimeout(()=>state==='result'&&SFX.star(i),350+i*280);
- $('rRows').innerHTML=rows.map(([a,b])=>`<div><span>${a}</span><b>${won(b)}원</b></div>`).join('');const t0=performance.now(),el=$('rTotal');let last=0;(function up(){const u=clamp((performance.now()-t0-700)/900,0,1),v=Math.round(sum*u);el.textContent=won(v)+'원';if(u>0&&u<1&&performance.now()-last>60){last=performance.now();SFX.cash()}if(u<1&&state==='result')requestAnimationFrame(up);else el.textContent=won(sum)+'원'})();
- const nx=SAVE.stage<4&&!fail;$('bNext').textContent=fail?'같은 짐으로 다시':nx?'다음 코스':'한 판 더';$('bRetry').textContent=fail?'짐부터 다시':nx?'다시 도전':'같은 짐으로'}
+ $('rRows').innerHTML=rows.map(([a,b])=>`<div><span>${a}</span><b>${won(b)}원</b></div>`).join('');
+ const b=$('bBackAd'),ok=canBack();b.classList.toggle('hide',!ok);if(ok){const k=bestLost(),up=starsOf(n+1,full)>stars;b.innerHTML=PLAY+`<span>광고 보고 ${TYPES[k].n} 되찾기<small>+${won(priceOf(k))}원${up?', 별 하나 더':''}</small></span>`}
+ const t0=performance.now(),el=$('rTotal'),me=RES;let last=0;(function up(){const u=clamp((performance.now()-t0-(from?200:700))/900,0,1);el.textContent=won(from+Math.round((sum-from)*u))+'원';if(u>0&&u<1&&performance.now()-last>60){last=performance.now();SFX.cash()}if(u<1&&state==='result'&&me===RES&&sum===RES.sum)requestAnimationFrame(up);else if(me===RES)el.textContent=won(RES.sum)+'원'})()}
 
 /* ---------- 화면 ---------- */
 const STAR='<path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7-6.300-3.400-6.300 3.400 1.300-7L1.800 9.200l7.100-.9z"/>',BOXI='<svg viewBox="0 0 28 28"><rect x="3" y="5" width="22" height="19" rx="3" fill="#d9a063"/><rect x="11" y="5" width="6" height="19" fill="#fbe8bd"/><rect x="3" y="5" width="22" height="19" rx="3" fill="none" stroke="#7a4a1d" stroke-width="2"/></svg>',MOTO='<svg viewBox="0 0 48 40"><rect x="3" y="5" width="15" height="13" rx="2"/><path d="M4 21h18v5h8L32 9h-4V5h9l2 13a10 10 0 0 1 7 9h-5a7 7 0 0 0-7 5H19a8 8 0 0 0-15-3z"/><circle cx="11" cy="33" r="5.500"/><circle cx="40" cy="33" r="5.500"/></svg>';
-function show(id){for(const s of ['home','garage','pick','drive','result','pause'])$(s).classList.toggle('hide',s!==id);if(id!=='pick')$('stick').classList.add('hide');if(id==='result'||id==='home'||id==='garage')$('danger').style.opacity=$('speed').style.opacity=0;IN.on=false;IN.k={}}
+function show(id){for(const s of ['home','garage','prep','pick','drive','revive','result','pause'])$(s).classList.toggle('hide',s!==id);if(id!=='pick')$('stick').classList.add('hide');if(['result','home','garage','prep','revive'].includes(id))$('danger').style.opacity=$('speed').style.opacity=0;IN.on=false;IN.k={}}
 let wiping=false;function wipe(f){if(wiping)return;wiping=true;$('flap').classList.add('on');hissSafe();setTimeout(()=>{$('fx').textContent='';try{f()}catch(e){console.error(e)}setTimeout(()=>{$('flap').classList.remove('on');wiping=false},90)},calm?30:320)}
 function hissSafe(){hiss(0,.28,.25,500,.7)}
 function pause(){paused=state;state='pause';engine(0,0);$('pause').classList.remove('hide');IN.on=false;$('stick').classList.add('hide')}
@@ -743,13 +843,16 @@ function homeUI(){$('hMoney').textContent=won(SAVE.money);const st=STAGES[SAVE.s
  $('route').innerHTML=[5,0,1,2,3,4].map(i=>[STAGES[i],i]).map(([s,i])=>`<button class="${i===5?'day':''}" role="radio" aria-checked="${i===SAVE.stage}" aria-label="${i===5?'오늘의 배달 ':''}${s.name}" data-i="${i}"><span class="no">${i===5?'오늘':i+1}</span><span class="st">${[0,1,2].map(k=>`<svg viewBox="0 0 24 24" class="${(SAVE.rec[i]?.stars||0)>k?'on':''}">${STAR}</svg>`).join('')}</span></button>`).join('')}
 function soundUI(){$('bSound').innerHTML=`<svg viewBox="0 0 24 24" fill="#17323b"><path d="M3 9v6h4l6 5V4L7 9z"/>${SAVE.mute?'<path d="M16 9l5 6m0-6l-5 6" stroke="#f04a1d" stroke-width="2.600" stroke-linecap="round"/>':'<path d="M16 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13" fill="none" stroke="#17323b" stroke-width="2.200" stroke-linecap="round"/>'}</svg>`;$('bSound').setAttribute('aria-label',SAVE.mute?'소리 켜기':'소리 끄기')}
 function upHome(dt,t){D.t+=dt;D.s+=D.v*dt;if(D.s>T.L-90)D.s=30;const ox=D.xv;D.xv=Math.cos(t*.9)*1.5;D.x=Math.sin(t*.9)*1.6;const st=BK.stack;st.lv+=-(D.xv-ox)*.13+(-24*st.lean-1.2*st.lv)*dt+Math.sin(t*2.1)*.9*dt;st.lean=clamp(st.lean+st.lv*dt,-.34,.34);st.update(dt);placeBike(dt);drawCourse(t,D.s,false);
- const port=innerWidth/innerHeight<.85,g=state==='garage',a=g?t*.5:-.62+Math.sin(t*.25)*.18,dist=port?(g?7:8.6):7.4,h=hd(D.s),c=P3(D.s,D.x*.6,0,V()),q=V(Math.sin(h-a),0,-Math.cos(h-a)).multiplyScalar(dist).add(c);q.y+=g?2.6:2.1;const l=c.clone();l.y+=port?(g?.5:1.15):1.5;if(!port)l.addScaledVector(V(Math.cos(h),0,Math.sin(h)),0);cam.position.copy(q);cam.lookAt(l);cam.fov=port?58:46}
+ const port=innerWidth/innerHeight<.85,g=state==='garage',pr=state==='prep',a=g?t*.5:-.62+Math.sin(t*.25)*.18,dist=port?(g?7:pr?10.5:8.6):7.4,h=hd(D.s),c=P3(D.s,D.x*.6,0,V()),q=V(Math.sin(h-a),0,-Math.cos(h-a)).multiplyScalar(dist).add(c);q.y+=g?2.6:2.1;const l=c.clone();l.y+=port?(g?.5:pr?-1.1:1.15):1.5;if(!port)l.addScaledVector(V(Math.cos(h),0,Math.sin(h)),0);cam.position.copy(q);cam.lookAt(l);cam.fov=port?58:46}
 let gi=0;
 function garageUI(){$('gMoney').textContent=won(SAVE.money);$('gPick').innerHTML=BIKES.map((b,i)=>`<button role="radio" aria-checked="${i===gi}" aria-label="${b.n}" data-i="${i}" style="--c:${b.c[0]}">${MOTO}${SAVE.own.includes(i)?'':'<span class="lock"><svg viewBox="0 0 24 24"><path d="M6 10V7a6 6 0 0 1 12 0v3h2v12H4V10zm3 0h6V7a3 3 0 0 0-6 0z"/></svg></span>'}</button>`).join('');const b=BIKES[gi],own=SAVE.own.includes(gi);$('gName').textContent=b.n;$('gPerk').textContent=b.perk;$('bBuy').textContent=own?(gi===SAVE.cur?'이걸로 달리는 중':'이걸로 달리기'):SAVE.money>=b.price?won(b.price)+'원에 사기':won(b.price-SAVE.money)+'원 더 모아야 해요'}
 function setBike(i){const p=BK?.root.parent,ks=BK?BK.stack.it.map(e=>e.k):[];if(BK)p?.remove(BK.root);BK=makeBike(BIKES[i].c);p?.add(BK.root);ks.forEach(k=>BK.stack.add(k))}
 function bindUI(){
  $('route').onclick=e=>{const b=e.target.closest('button');if(!b)return;audioOn();SFX.tap();const i=+b.dataset.i;if(i===SAVE.stage)return;SAVE.stage=i;save();homeUI();wipe(goHome)};
- $('bStart').onclick=()=>{audioOn();SFX.tap();wipe(()=>enterPick(SAVE.stage))};
+ $('bStart').onclick=()=>{audioOn();SFX.tap();openPrep()};
+ $('kBack').onclick=()=>{SFX.tap();state='home';show('home');homeUI()};$('kGrid').onclick=e=>{const b=e.target.closest('button');if(b)tapItem(b.dataset.k)};
+ $('bGo').onclick=()=>{audioOn();SFX.tap();wipe(()=>enterPick(SAVE.stage))};$('bAdItem').onclick=()=>{audioOn();SFX.tap();adItem()};
+ $('vAd').onclick=()=>{SFX.tap();askAd('go',revive)};$('vNo').onclick=()=>{SFX.tap();finish(true)};$('bBackAd').onclick=()=>{SFX.tap();askAd('back',takeBack)};
  $('bSound').onclick=()=>{audioOn();SAVE.mute=!SAVE.mute;save();if(A.m)A.m.gain.value=SAVE.mute?0:.8;soundUI()};
  $('bGarage').onclick=()=>{audioOn();SFX.tap();gi=SAVE.cur;state='garage';show('garage');garageUI()};
  $('bBack').onclick=()=>{SFX.tap();setBike(SAVE.cur);D.b=BIKES[SAVE.cur];state='home';show('home');homeUI()};
@@ -758,8 +861,8 @@ function bindUI(){
  for(const b of document.querySelectorAll('.pz'))b.onclick=()=>{SFX.tap();if(state==='pick'||state==='drive')pause()};
  $('go').onclick=()=>{if(state!=='pick'||PK.end)return;SFX.tap();PK.t=0;PK.go=true;$('go').classList.add('hide')};
  $('bResume').onclick=()=>{SFX.tap();resume()};$('bAgain').onclick=()=>{SFX.tap();const p=paused;$('pause').classList.add('hide');wipe(()=>p==='drive'?again():enterPick(SAVE.stage))};$('bQuit').onclick=()=>{SFX.tap();wipe(goHome)};
- $('bNext').onclick=()=>{SFX.tap();if(RES.fail)return wipe(()=>again());if(SAVE.stage<4){SAVE.stage++;save()}wipe(()=>{cleanRun();freshDay();enterPick(SAVE.stage)})};
- $('bRetry').onclick=()=>{SFX.tap();if(!RES.fail&&SAVE.stage>=4)return wipe(()=>again());wipe(()=>{cleanRun();enterPick(SAVE.stage)})};$('bHome').onclick=()=>{SFX.tap();wipe(goHome)}}
+ $('bNext').onclick=()=>{SFX.tap();if(RES.fail)return wipe(()=>again());if(SAVE.stage<4){SAVE.stage++;save()}wipe(()=>{cleanRun();goPrep()})};
+ $('bRetry').onclick=()=>{SFX.tap();wipe(()=>{cleanRun();goPrep()})};$('bHome').onclick=()=>{SFX.tap();wipe(goHome)}}
 function cleanRun(){for(const c of CU)c.g.visible=false;for(const g of AR.given||[])scD.remove(g.e.m);AR={};if(HR)HR.g.visible=true}
 function again(){cleanRun();enterDrive(0)} // 같은 짐으로 다시 할 때는 길도 그대로
 
@@ -771,7 +874,7 @@ function boot(){
  MAT=new THREE.MeshLambertMaterial({vertexColors:true});MATG=new THREE.MeshBasicMaterial({vertexColors:true});cam=new THREE.PerspectiveCamera(60,1,.4,620);scD=new THREE.Scene();scW=new THREE.Scene();scD.fog=new THREE.Fog('#fff',60,200);
  const sun=(sc,c,i,sz)=>{const l=new THREE.DirectionalLight(c,i);l.castShadow=true;l.shadow.mapSize.set(2048,2048);const k=l.shadow.camera;k.left=-sz;k.right=sz;k.top=sz;k.bottom=-sz;k.near=1;k.far=130;l.shadow.bias=-.0006;l.shadow.normalBias=.05;sc.add(l,l.target);return l};
  sunD=sun(scD,'#fff',2.6,34);const h=scD.userData.hemi=new THREE.HemisphereLight('#fff','#888',1.6);scD.add(h);const s2=sun(scW,'#fff2dc',2.3,15);s2.position.set(-9,22,9);s2.target.position.set(0,0,-2);scW.add(new THREE.HemisphereLight('#f2fbff','#c4b9a2',1.9));
- for(const k in TYPES)PG[k]=parcelGeo(k);PG.Vc=parcelGeo('Vc');buildObs();glowTex=softTex();signTex=makeSigns();
+ for(const k in TYPES)PG[k]=parcelGeo(k);PG.Vc=parcelGeo('Vc');PG.Vb=parcelGeo('Vb');buildObs();glowTex=softTex();signTex=makeSigns();
  FX.im=new THREE.InstancedMesh(bx(1,1,1),new THREE.MeshBasicMaterial(),180);FX.im.frustumCulled=false;FX.im.count=0;
  {const p=[],r=rng(3);for(let i=0;i<420;i++){const x=(r()-.5)*36,y=r()*18,z=-r()*38+6;p.push(x,y,z,x-.05,y+.8,z)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));rain=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:'#d5e8f2',transparent:true,opacity:.5,fog:false}));rain.frustumCulled=false;rain.visible=false;scD.add(rain)}
  freshDay();setBike(SAVE.cur);const sz=()=>{const w=innerWidth,h=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,Q.pr));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};addEventListener('resize',sz);Q.sz=sz;sz();$('me').innerHTML='';bindInput();bindUI();soundUI();buildWorld(SAVE.stage);goHome();$('load').remove();requestAnimationFrame(loop)}
@@ -780,14 +883,14 @@ function loop(now){requestAnimationFrame(loop);const raw=(now-lt)/1000;lt=now;if
 function step(dt,raw=dt){
  // 느린 기기에서는 해상도를 스스로 낮춘다
  if(raw<.2&&state!=='pause'){Q.sum+=raw;if(++Q.n>=70){const f=Q.sum/Q.n;Q.n=Q.sum=0;if(f>.026&&Q.low<3){Q.low++;Q.pr=[2,1.5,1.15,.9][Q.low];if(Q.low===2)scD.traverse(o=>{if(o.isDirectionalLight){o.shadow.mapSize.set(1024,1024);o.shadow.map?.dispose();o.shadow.map=null}});Q.sz()}}}
- if(state==='boot')return;if(state!=='pause'){clk+=dt;if(state==='home'||state==='garage')upHome(dt,clk);else if(state==='pick')upPick(dt,clk);else if(state==='drive')upDrive(dt,clk);else if(state==='arrive'||state==='wait')upArrive(dt,clk);else if(state==='result'&&AR.tot)CU.forEach((c,i)=>pose(c,'joy',clk*(6+i)+i))}
+ if(state==='boot')return;if(state!=='pause'){clk+=dt;if(state==='home'||state==='garage'||state==='prep')upHome(dt,clk);else if(state==='pick')upPick(dt,clk);else if(state==='drive')upDrive(dt,clk);else if(state==='arrive'||state==='wait')upArrive(dt,clk);else if(state==='result'&&AR.tot)CU.forEach((c,i)=>pose(c,'joy',clk*(6+i)+i))}
  const inW=state==='pick'||(state==='pause'&&paused==='pick'),sc=inW?scW:scD;if(state!=='pause')upFX(dt,sc);cam.updateProjectionMatrix();
- if(!inW){const c=P3(D.s+(state==='drive'?13:3),D.x*.3,0,V());c.x=Math.round(c.x*4)/4;c.z=Math.round(c.z*4)/4;state==='home'||state==='garage'?sunD.position.set(c.x-20,c.y+34,c.z-26):sunD.position.set(c.x-20,c.y+40,c.z+22);sunD.target.position.copy(c);SKY.position.set(cam.position.x,cam.position.y*.4,cam.position.z);rain.visible=!!TH.rain;if(TH.rain){rain.position.set(cam.position.x,cam.position.y-8-((clk*26)%18)*.5,cam.position.z);rain.rotation.y=-hd(D.s);rain.scale.y=1}}else R.setClearColor('#0f7a82');
+ if(!inW){const c=P3(D.s+(state==='drive'?13:3),D.x*.3,0,V());c.x=Math.round(c.x*4)/4;c.z=Math.round(c.z*4)/4;state==='home'||state==='garage'||state==='prep'?sunD.position.set(c.x-20,c.y+34,c.z-26):sunD.position.set(c.x-20,c.y+40,c.z+22);sunD.target.position.copy(c);SKY.position.set(cam.position.x,cam.position.y*.4,cam.position.z);rain.visible=!!TH.rain;if(TH.rain){rain.position.set(cam.position.x,cam.position.y-8-((clk*26)%18)*.5,cam.position.z);rain.rotation.y=-hd(D.s);rain.scale.y=1}}else R.setClearColor('#0f7a82');
  if(!inW)R.setClearColor(TH.fog);if(!Q.skip)R.render(sc,cam)}
 (function start(){const src=['https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js','https://unpkg.com/three@0.160.1/build/three.min.js'];let i=0;const fail=t=>{$('loadT').innerHTML='게임을 못 열었어요<br><small>'+t+'</small>'};
  const go=()=>{const f=document.fonts?Promise.all([document.fonts.load('40px "Bagel Fat One"',SIGNS.join('')+'도착택배창고'),document.fonts.load('700 16px "Noto Sans KR"','배달')]):0;Promise.race([Promise.resolve(f).catch(()=>0),new Promise(r=>setTimeout(r,2500))]).then(()=>{try{boot()}catch(e){console.error(e);fail('이 기기나 브라우저가 3D 화면을 지원하지 않는 것 같아요.')}})};
  const next=()=>{if(i>=src.length)return fail('인터넷 연결을 확인하고 새로고침해 주세요.');const s=document.createElement('script');s.src=src[i++];s.onload=()=>window.THREE?go():next();s.onerror=next;document.head.append(s)};next()})();
-if(location.hash==='#debug')window.__dm={get s(){return state},get D(){return D},get PK(){return PK},get BK(){return BK},get CO(){return CO},get T(){return T},get RV(){return RV},get AR(){return AR},get R(){return R},get IN(){return IN},Q,SAVE,step,enterPick,enterDrive,goHome,set load(v){load=v},buildWorld,makeCourse,DAILY,makeDaily,TYPES,get ST(){return ST},STAGES,cleanRun,finish,shaky};
+if(location.hash==='#debug')window.__dm={get s(){return state},get D(){return D},get PK(){return PK},get BK(){return BK},get CO(){return CO},get T(){return T},get RV(){return RV},get AR(){return AR},get R(){return R},get IN(){return IN},Q,SAVE,step,enterPick,enterDrive,goHome,set load(v){load=v},buildWorld,makeCourse,DAILY,makeDaily,TYPES,ITEMS,KIT,ADS,openPrep,revive,askGo,get RES(){return RES},get ST(){return ST},STAGES,cleanRun,finish,shaky};
 </script>
 </body>
 </html>
